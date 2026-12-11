@@ -1,0 +1,19 @@
+.book-preview {
+  height: 220px;
+  object-fit: cover;
+}
+
+.blog-post img {
+  max-width: 100%;
+  height: auto;
+}
+
+.related-preview {
+  height: 120px;
+  object-fit: cover;
+}
+
+.related-card > a {
+  text-decoration: none;
+  color: inherit;
+}

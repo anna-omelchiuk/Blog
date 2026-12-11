@@ -1,0 +1,56 @@
+@{
+    PagedList<Publication> pages = Model.Publications;
+    string? categoryId = pages.CategoryId;
+}
+<form method="get" class="form-inline m-3" id="pageform">
+    @if (!string.IsNullOrEmpty(categoryId))
+    {
+        <input type="hidden" name="categoryId" value="@categoryId" />
+    }
+
+    <button name="options.CurrentPage" value="@(pages.CurrentPage - 1)" type="submit"
+            class="btn btn-outline-primary @(!pages.HasPreviousPage ? "disabled" : "")" disabled="@(!pages.HasPreviousPage)">
+        Назад
+    </button>
+
+    @for (int i = 1; i <= 3 && i <= pages.TotalPages; i++)
+    {
+        <button name="options.CurrentPage" value="@i" type="submit"
+                class="btn btn-outline-primary @(pages.CurrentPage == i ? "active" : "")">
+            @i
+        </button>
+    }
+
+    @if (pages.CurrentPage > 3 && pages.TotalPages - pages.CurrentPage >= 3)
+    {
+        @:...
+        <button type="button" class="btn btn-outline-primary active">@pages.CurrentPage</button>
+    }
+
+    @if (pages.TotalPages > 3)
+    {
+        @:...
+        @for (int i = Math.Max(4, pages.TotalPages - 2); i <= pages.TotalPages; i++)
+        {
+            <button name="options.CurrentPage" value="@i" type="submit"
+                    class="btn btn-outline-primary @(pages.CurrentPage == i ? "active" : "")">
+                @i
+            </button>
+        }
+    }
+
+    <button name="options.CurrentPage" value="@(pages.CurrentPage + 1)" type="submit"
+            class="btn btn-outline-primary @(!pages.HasNextPage ? "disabled" : "")" disabled="@(!pages.HasNextPage)">
+        Вперед
+    </button>
+
+    <select name="options.PageSize" class="my-form-control">
+        @foreach (int val in new int[] { 10, 25, 50, 100 })
+        {
+            <option value="@val" selected="@(pages.PageSize == val)">@val</option>
+        }
+    </select>
+
+    <input type="hidden" name="options.CurrentPage" value="1" />
+    <button type="submit" class="btn btn-outline-primary">Змінити розмір сторінки</button>
+</form>
